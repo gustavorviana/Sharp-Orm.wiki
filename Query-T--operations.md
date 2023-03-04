@@ -15,6 +15,16 @@ using (var query = new Query<User>())
 }
 ```
 
+# Inserting multiple data
+To insert multiple data in a table, use the BulkInsert method of the Query class:
+
+```cs
+using (var query = new Query<User>())
+{
+    query.BulkInsert(new User{ Name = "User name" }, new User{ Name = "User name 2" }, new User{ Name = "User name 3" });
+}
+```
+
 # Updating data
 To update data in a table, use the Update method of the Query class:
 
