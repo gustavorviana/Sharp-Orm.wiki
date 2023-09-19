@@ -60,3 +60,14 @@ using (var query = new Query("mytable"))
     int rowsAffected = query.Delete();
 }
 ```
+
+# Updating or inserting data
+Update a row if it already exists or insert if it doesn't exist.
+
+'new string[] { "status" }' indicates which column should be used to check if the value exists in order to update or insert; in this case, the checked column is 'status'."
+```cs
+using (var query = new Query("mytable"))
+{
+    query.Upsert(new Row(new Cell("status", 1), new Cell("name", "My name")), new string[] { "status" });
+}
+```
