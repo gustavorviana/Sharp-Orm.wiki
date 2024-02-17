@@ -1,5 +1,3 @@
-# Using HasMany for Table Relationships
-
 ## Introduction
 This page details the use of the `HasMany` attribute to create one-to-many relationships between tables in object-oriented programming. This method is often applied in ORM (Object-Relational Mapping) frameworks to map relationships between database tables.
 
