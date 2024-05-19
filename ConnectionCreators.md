@@ -1,5 +1,3 @@
-## ConnectionCreators
-
 `ConnectionCreators` are classes responsible for creating and configuring database connections. They encapsulate the necessary logic to initialize connections.
 
 ### Types of ConnectionCreators
