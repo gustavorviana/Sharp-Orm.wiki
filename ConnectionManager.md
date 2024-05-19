@@ -1,5 +1,3 @@
-# ConnectionManager
-
 ## 1. Introduction
 
 The `ConnectionManager` class is responsible for managing database connections and transactions. It allows for the creation, configuration, and control of connections efficiently, ensuring that resources are managed correctly. There are various ways to instantiate the `ConnectionManager` depending on the specific needs of your application.
