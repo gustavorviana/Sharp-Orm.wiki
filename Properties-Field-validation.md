@@ -1,6 +1,6 @@
 Column information validation is performed before inserting or updating a row using `Query<T>`.
 
-## Using `System.ComponentModel.DataAnnotations.ValidationAttribute`
+## Using `ValidationAttribute`
 
 The validation is performed using the `System.ComponentModel.DataAnnotations.ValidationAttribute` class and its subclasses, such as `System.ComponentModel.DataAnnotations.RequiredAttribute`.
 
