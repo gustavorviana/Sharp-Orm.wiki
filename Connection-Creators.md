@@ -1,5 +1,3 @@
-## ConnectionCreators
-
 `ConnectionCreators` are classes responsible for creating and configuring database connections. They encapsulate the logic necessary to initialize the connections.
 
 See the available settings for DBMS (databases) in the [QueryConfig documentation](https://github.com/gustavorviana/Sharp-Orm/wiki/QueryConfig).
