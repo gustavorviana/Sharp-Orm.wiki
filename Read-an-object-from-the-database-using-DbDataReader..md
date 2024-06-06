@@ -19,7 +19,7 @@ using SharpOrm.DataTranslation.Reader;
 
 // Example usage with an existing DbDataReader
 DbDataReader reader = /* obtain DbDataReader */;
-var objeto = MappedObject.Read<MeuTipo>(reader);
+var objeto = MappedObject.Read<MyType>(reader);
 ```
 
 ## Reading Dynamic Objects with MappedDynamic
@@ -87,7 +87,7 @@ using SharpOrm.DataTranslation.Reader;
 
 // Example usage with an existing DbDataReader
 DbDataReader reader = /* obtain DbDataReader */;
-var enumerable = new DataReaderEnumerable<MeuTipo>(reader);
+var enumerable = new DataReaderEnumerable<MyType>(reader);
 
 // Iterating over the objects
 foreach (var item in enumerable)
