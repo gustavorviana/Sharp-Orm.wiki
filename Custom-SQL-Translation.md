@@ -1,17 +1,17 @@
 # SqlConverter Attribute
 
-Welcome to the documentation for using the `SqlConverter` attribute in your C# project. This guide will help you understand how to utilize this attribute to associate a custom translator with a property.
+The `SqlConverter` attribute is responsible for indicating which converter should be used for a property or field.
 
-## Table of Contents
+## Index
 
-1. [Getting Started](#getting-started)
+1. [Introduction](#introduction)
 2. [Using the SqlConverter Attribute](#using-the-sqlconverter-attribute)
-3. [Creating a Custom SqlTranslator](#creating-a-custom-sqltranslator)
-4. [Example Usage](#example-usage)
+3. [Creating a Custom SQL Translator](#creating-a-custom-sql-translator)
+4. [Usage Example](#usage-example)
 
-## Getting Started
+## Introduction
 
-1. **Import Necessary Namespace:**
+1. **Import the Necessary Namespace:**
 
    Import the relevant namespace that contains the `SqlConverter` class.
 
@@ -24,12 +24,9 @@ public class YourClass
 ```
 
 2. **Implement a Custom Translator:**
-Ensure the custom translator class (e.g., `ZeroToNullSqlTranslator`) implements the `ISqlTranslation` interface.
+Ensure that the custom translator class (e.g., `ZeroToNullSqlTranslator`) implements the `ISqlTranslation` interface.
 
 ```csharp
-/// <summary>
-/// Implementation of ISqlTranslation for translating zero values to null in SQL operations.
-/// </summary>
 public class ZeroToNullSqlTranslator : ISqlTranslation
 {
     /// <summary>
@@ -40,7 +37,7 @@ public class ZeroToNullSqlTranslator : ISqlTranslation
     public bool CanWork(Type type) => type == typeof(int) || type == typeof(long);
 
     /// <summary>
-    /// Translates a SQL value to its corresponding C# value, handling DBNull.
+    /// Translates an SQL value to its corresponding C# value, handling DBNull.
     /// </summary>
     /// <param name="value">The SQL value.</param>
     /// <param name="expectedType">The expected C# type.</param>
@@ -60,7 +57,7 @@ public class ZeroToNullSqlTranslator : ISqlTranslation
     /// Translates a C# value to its corresponding SQL value, converting zero values to null.
     /// </summary>
     /// <param name="value">The C# value.</param>
-    /// <param name="type">The type of the C# value.</param>
+    /// <param name="type">The C# value type.</param>
     /// <returns>The translated value.</returns>
     public object ToSqlValue(object value, Type type)
     {
@@ -72,19 +69,19 @@ public class ZeroToNullSqlTranslator : ISqlTranslation
 }
 ```
 
-3. **Use the Property: Whenever you access or set the `MyNumber` property, the custom translator will be used to perform data translation.**
+3. **Use the Property: Whenever you access or set the `MyNumber` property, the custom translator will be used to perform the data translation.**
 
 ## Using the SqlConverter Attribute
 
-The `SqlConverter` attribute is applied to a property to specify a custom translator for that property. It associates the property with the specified translator class, enabling you to control data translation behavior.
+The `SqlConverter` attribute is applied to a property to specify a custom translator for that property. It associates the property with the specified translator class, allowing you to control the data translation behavior.
 
-## Creating a Custom SqlTranslator
-The `ZeroToNullSqlTranslator` class in this example is a custom translator that converts zero values to null in SQL operations. You can create your own custom translators based on the requirements of your project.
+## Creating a Custom SQL Translator
 
-## Example Usage
+The `ZeroToNullSqlTranslator` class in this example is a custom translator that converts zero values to null in SQL operations. You can create your own custom translators based on your project's requirements.
 
-Here's a simple example of how to use the property configured with the `SqlConverter` attribute:
+## Usage Example
 
+Here is a simple example of how to use the property configured with the `SqlConverter` attribute:
 
 ```csharp
 // Create an instance of your class
@@ -95,6 +92,6 @@ instance.MyNumber = value;
 
 // The custom translator will be used to translate the value
 
-// Access the value of the property
+// Access the property's value
 var translatedValue = instance.MyNumber;
 ```
