@@ -24,7 +24,7 @@ This document outlines the C# string functions that are mapped to SQL expression
 
 #### Example Usage
 ```csharp
-query.Where(x => x.Name.Trim() == "John");
+query.Where(x => x.Name.Trim(), "John");
 query.GroupBy(x => x.Name.Trim());
 query.OrderBy(x => x.Name.Trim());
 ```
