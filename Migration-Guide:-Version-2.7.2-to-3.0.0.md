@@ -1,5 +1,3 @@
-# Migration Guide: Version 2.7.2 to 3.0.0
-
 ## Breaking Changes
 
 ### Nested Class Mapping Behavior
